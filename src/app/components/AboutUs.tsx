@@ -75,7 +75,7 @@ const teamMembers: TeamMember[] = [
     name: "Sahil Raj Kumar",
     role: "Field Operational Head",
     bio: "Managing on-ground execution, partner onboarding, and seamless field operations.",
-    image: "https://ui-avatars.com/api/?name=Sahil+Kumar&background=991B1B&color=fff&size=256",
+    image: "/sahil.PNG",
     linkedin: "#",
     github: "",
     badge: "Execution",
