@@ -57,7 +57,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Tarun Kumar",
-    role: " Chief Business Development Officer",
+    role: "Chief Business Development Officer",
     bio: "Building strategic partnerships, expanding salon networks, and driving revenue growth.",
     image: "/tarun.png",
     linkedin: "https://www.linkedin.com/in/tarun-kumar-47b431348/",
@@ -100,13 +100,30 @@ export function AboutUs() {
       </Helmet>
       {/* 🌐 TECHNICAL SEO METADATA END */}
 
+      {/* Embedded Smooth Animation Styles */}
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(25px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fade-in-up {
+          animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      `}</style>
+
       <div className="min-h-screen text-[#111827] bg-[#FAFAFA] font-sans overflow-hidden">
         
         {/* Hero Section */}
         <section className="relative py-24 lg:py-32 text-center overflow-hidden bg-gradient-to-b from-[#991B1B]/[0.06] via-[#FAFAFA] to-[#FAFAFA]">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#991B1B]/10 blur-[120px] rounded-full pointer-events-none" />
 
-          <div className="max-w-4xl mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto px-4 relative z-10 animate-fade-in-up">
             <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6 bg-white shadow-xs border border-[#991B1B]/15">
               <Sparkles className="w-3.5 h-3.5 text-[#991B1B]" />
               <span className="text-xs font-bold uppercase tracking-wider text-[#991B1B]">
@@ -130,7 +147,7 @@ export function AboutUs() {
         {/* Our Mission & Vision */}
         <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="p-8 md:p-10 rounded-3xl bg-white border border-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#991B1B]/25 hover:shadow-[0_20px_40px_-15px_rgba(153,27,27,0.1)] group">
+            <div className="p-8 md:p-10 rounded-3xl bg-white border border-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#991B1B]/25 hover:shadow-[0_20px_40px_-15px_rgba(153,27,27,0.1)] group animate-fade-in-up">
               <div className="w-12 h-12 rounded-2xl bg-[#991B1B]/5 flex items-center justify-center mb-6 border border-[#991B1B]/15 transition-colors duration-300 group-hover:bg-[#991B1B] group-hover:text-white">
                 <Target className="w-6 h-6 text-[#991B1B] group-hover:text-white transition-colors" />
               </div>
@@ -140,7 +157,7 @@ export function AboutUs() {
               </p>
             </div>
 
-            <div className="p-8 md:p-10 rounded-3xl bg-white border border-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#991B1B]/25 hover:shadow-[0_20px_40px_-15px_rgba(153,27,27,0.1)] group">
+            <div className="p-8 md:p-10 rounded-3xl bg-white border border-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#991B1B]/25 hover:shadow-[0_20px_40px_-15px_rgba(153,27,27,0.1)] group animate-fade-in-up">
               <div className="w-12 h-12 rounded-2xl bg-[#991B1B]/5 flex items-center justify-center mb-6 border border-[#991B1B]/15 transition-colors duration-300 group-hover:bg-[#991B1B] group-hover:text-white">
                 <Award className="w-6 h-6 text-[#991B1B] group-hover:text-white transition-colors" />
               </div>
@@ -173,7 +190,7 @@ export function AboutUs() {
               ].map((value, idx) => (
                 <div
                   key={idx}
-                  className="p-7 rounded-2xl border border-gray-100 text-center bg-[#FAFAFA] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:border-[#991B1B]/20 hover:shadow-md group"
+                  className="p-7 rounded-2xl border border-gray-100 text-center bg-[#FAFAFA] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:border-[#991B1B]/20 hover:shadow-md group animate-fade-in-up"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-[#991B1B]/5 flex items-center justify-center mx-auto mb-5 border border-[#991B1B]/10 group-hover:bg-[#991B1B] transition-colors">
                     <value.icon className="w-5 h-5 text-[#991B1B] group-hover:text-white transition-colors" />
@@ -211,7 +228,7 @@ export function AboutUs() {
             {teamMembers.map((member, index) => (
               <div
                 key={index}
-                className="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 text-center flex flex-col items-center justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#991B1B]/25 hover:shadow-[0_20px_40px_-15px_rgba(153,27,27,0.12)] group"
+                className="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 text-center flex flex-col items-center justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#991B1B]/25 hover:shadow-[0_20px_40px_-15px_rgba(153,27,27,0.12)] group animate-fade-in-up"
               >
                 <div className="flex flex-col items-center w-full">
                   {/* Equal Size Avatar Frame */}
