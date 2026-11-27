@@ -74,15 +74,43 @@ const teamMembers: TeamMember[] = [
 ];
 
 export function AboutUs() {
+  // 🏢 JSON-LD Structured Data for Advanced SEO
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DigiSaloon",
+    "url": "https://digisaloon.in",
+    "logo": "https://digisaloon.in/logo.webp",
+    "description": "Ranchi's upcoming premium smart salon platform providing zero-wait bookings and business automation tools.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ranchi",
+      "addressRegion": "Jharkhand",
+      "addressCountry": "IN"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Rishabh Kumar Verma",
+      "jobTitle": "Founder & CEO"
+    },
+    "employee": teamMembers.map(member => ({
+      "@type": "Person",
+      "name": member.name,
+      "jobTitle": member.role,
+      "sameAs": member.linkedin !== "#" ? member.linkedin : undefined
+    }))
+  };
+
   return (
     <>
-      {/* 🌐 TECHNICAL SEO METADATA START */}
+      {/* 🌐 ADVANCED TECHNICAL SEO METADATA & SCHEMA START */}
       <Helmet>
         <title>About Us | DigiSaloon - Transforming Salon Booking in Ranchi</title>
         <meta 
           name="description" 
           content="Learn about DigiSaloon's journey to digitize the salon and wellness ecosystem in Ranchi. Discover our mission to provide a transparent, zero-wait time booking experience for users and premium business tools for salon owners." 
         />
+        <meta name="keywords" content="DigiSaloon, salon booking app Ranchi, smart salon software, salon management Ranchi, Rishabh Kumar Verma, Mayank Kumar DigiSaloon" />
         <link rel="canonical" href="https://digisaloon.in/about" />
 
         {/* Open Graph / Facebook / LinkedIn */}
@@ -97,8 +125,13 @@ export function AboutUs() {
         <meta name="twitter:title" content="About DigiSaloon | Empowering Ranchi's Grooming Industry" />
         <meta name="twitter:description" content="Eliminating queues and waiting lines. Learn how DigiSaloon is bringing standard structure and smart automation to your favorite local salons." />
         <meta name="twitter:image" content="https://digisaloon.in/og-image.png" />
+
+        {/* Google Structured Data (JSON-LD) */}
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
       </Helmet>
-      {/* 🌐 TECHNICAL SEO METADATA END */}
+      {/* 🌐 TECHNICAL SEO METADATA & SCHEMA END */}
 
       {/* Embedded Smooth Animation Styles */}
       <style>{`
@@ -151,7 +184,7 @@ export function AboutUs() {
               <div className="w-12 h-12 rounded-2xl bg-[#991B1B]/5 flex items-center justify-center mb-6 border border-[#991B1B]/15 transition-colors duration-300 group-hover:bg-[#991B1B] group-hover:text-white">
                 <Target className="w-6 h-6 text-[#991B1B] group-hover:text-white transition-colors" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-[#111827]">Our Mission</h3>
+              <h2 className="text-2xl font-bold mb-4 text-[#111827]">Our Mission</h2>
               <p className="text-[#4B5563] leading-relaxed text-sm md:text-base">
                 To empower users with a transparent, real-time, and zero-wait salon booking experience. We want to eliminate the traditional hassle of standing in lines, giving you complete control over your time and style.
               </p>
@@ -161,7 +194,7 @@ export function AboutUs() {
               <div className="w-12 h-12 rounded-2xl bg-[#991B1B]/5 flex items-center justify-center mb-6 border border-[#991B1B]/15 transition-colors duration-300 group-hover:bg-[#991B1B] group-hover:text-white">
                 <Award className="w-6 h-6 text-[#991B1B] group-hover:text-white transition-colors" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-[#111827]">Our Vision</h3>
+              <h2 className="text-2xl font-bold mb-4 text-[#111827]">Our Vision</h2>
               <p className="text-[#4B5563] leading-relaxed text-sm md:text-base">
                 To become India's leading tech partner for the salon and wellness industry, starting right from Ranchi. We aim to help local salon owners digitize their business, maximize revenue, and deliver premium service to every customer.
               </p>
@@ -195,7 +228,7 @@ export function AboutUs() {
                   <div className="w-12 h-12 rounded-2xl bg-[#991B1B]/5 flex items-center justify-center mx-auto mb-5 border border-[#991B1B]/10 group-hover:bg-[#991B1B] transition-colors">
                     <value.icon className="w-5 h-5 text-[#991B1B] group-hover:text-white transition-colors" />
                   </div>
-                  <h4 className="font-bold text-lg mb-2 text-[#111827]">{value.title}</h4>
+                  <h3 className="font-bold text-lg mb-2 text-[#111827]">{value.title}</h3>
                   <p className="text-[#6B7280] text-xs md:text-sm leading-relaxed">{value.desc}</p>
                 </div>
               ))}
@@ -203,7 +236,7 @@ export function AboutUs() {
           </div>
         </section>
 
-        {/* ✨ EQUAL SIZED CARDS: MEET OUR TEAM SECTION ✨ */}
+        {/* ✨ MEET OUR TEAM SECTION ✨ */}
         <section className="relative py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#991B1B]/[0.03] blur-[100px] rounded-full pointer-events-none" />
 
@@ -231,12 +264,13 @@ export function AboutUs() {
                 className="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 text-center flex flex-col items-center justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#991B1B]/25 hover:shadow-[0_20px_40px_-15px_rgba(153,27,27,0.12)] group animate-fade-in-up"
               >
                 <div className="flex flex-col items-center w-full">
-                  {/* Equal Size Avatar Frame */}
+                  {/* Equal Size Avatar Frame with SEO Alt Text */}
                   <div className="relative mb-6 w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-[#991B1B] via-[#DC2626] to-[#991B1B]/20 shadow-md group-hover:scale-105 transition-transform duration-300">
                     <div className="w-full h-full rounded-full overflow-hidden bg-white p-0.5">
                       <img
                         src={member.image}
-                        alt={member.name}
+                        alt={`${member.name} - ${member.role} at DigiSaloon`}
+                        loading="lazy"
                         className="w-full h-full rounded-full object-cover object-top"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
@@ -269,7 +303,7 @@ export function AboutUs() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FAFAFA] border border-gray-200 text-[#111827] hover:bg-[#991B1B] hover:text-white hover:border-[#991B1B] transition-all duration-200"
-                      aria-label={`${member.name} LinkedIn`}
+                      aria-label={`${member.name} LinkedIn Profile`}
                     >
                       <Linkedin className="w-3.5 h-3.5" />
                       <span>Connect</span>
