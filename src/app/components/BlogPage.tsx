@@ -50,7 +50,7 @@ export function BlogPage() {
               
               {/* 🔥 THE CONVERSION CALL TO ACTION BUTTON */}
               <a 
-                href="/#waitlist" 
+                href="/#download"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#991B1B] hover:underline"
               >
                 <span>Check Live Availability & Book Instantly</span>

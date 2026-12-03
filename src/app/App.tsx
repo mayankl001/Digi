@@ -14,7 +14,7 @@ import { HowItWorks } from "./components/HowItWorks";
 import { ForSalons } from "./components/ForSalons";
 import { Testimonials } from "./components/Testimonials";
 import { FAQ } from "./components/FAQ";
-import { Waitlist } from "./components/Waitlist";
+import { AppDownload } from "./components/AppDownload";
 import { Footer } from "./components/Footer";
 
 // 🚀 LAZY LOADED COMPONENTS (Bundle size reduce karne ke liye)
@@ -224,7 +224,7 @@ function HomePage() {
       </div>
 
       <FAQ />
-      <Waitlist />
+      <AppDownload />
     </>
   );
 }

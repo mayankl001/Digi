@@ -65,7 +65,7 @@ export function ForSalons() {
               </h2> 
 
               <p className="text-base text-[#6B7280] leading-relaxed mb-8">
-                Join 150+ verified salons in Ranchi already on our waitlist. Get early access, free onboarding, and priority placement at launch.
+                DigiSaloon is live in Ranchi. Partner with us for free onboarding and a better way to manage salon bookings.
               </p>
 
               {/* Benefits Feature Grid */}

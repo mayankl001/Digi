@@ -144,13 +144,18 @@ export function Footer() {
               {/* App Stores */}
               <div className="mt-6">
                 <p className="text-xs text-gray-400 mb-3">
-                  Coming Soon On
+                  Download the App
                 </p>
                 <div className="flex flex-col gap-3">
-                  <div className="relative w-fit">
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.digisaloon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Download DigiSaloon on Google Play"
+                    className="w-fit"
+                  >
                     <img src="/google-play.webp" loading="lazy" alt="Google Play" className="h-10" />
-                    <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[10px] px-2 py-1 rounded-full">Soon</span>
-                  </div>
+                  </a>
                   <div className="relative w-fit">
                     <img src="/app-store.webp" loading="lazy" alt="App Store" className="h-10" />
                     <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[10px] px-2 py-1 rounded-full">Soon</span>
