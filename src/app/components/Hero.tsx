@@ -75,13 +75,39 @@ export function Hero() {
                 Discover verified salons in Ranchi, check live availability, compare prices, and book your styling session in seconds.
               </p>
 
-              {/* CTAs */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8 sm:mb-10">
+              {/* CTAs: Play Store + Partner With Us */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-4 mb-8 sm:mb-10">
+                {/* Google Play Store Button */}
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.digisaloon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Get DigiSaloon on Google Play"
+                  className="inline-flex items-center gap-3 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#111827] text-white hover:bg-[#991B1B] shadow-[0_10px_25px_rgba(17,24,39,0.18)] hover:shadow-[0_10px_25px_rgba(153,27,27,0.28)] active:scale-[0.97] transition-all duration-200 no-underline"
+                >
+                  {/* Official Colored Play Store SVG Icon */}
+                  <svg className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z" fill="#32BBFF" />
+                    <path d="M17.207 8.586L13.792 12l3.415 3.414 3.849-2.199c.726-.415.726-1.464 0-1.879l-3.849-2.75z" fill="#FFCE00" />
+                    <path d="M3.609 22.186L13.792 12l3.415 3.414-12.567 7.181c-.414.236-.881.148-1.031-.409z" fill="#F43249" />
+                    <path d="M3.609 1.814c.15-.557.617-.645 1.031-.409l12.567 7.181L13.792 12 3.609 1.814z" fill="#00F076" />
+                  </svg>
+                  <div className="text-left leading-tight">
+                    <span className="block text-[9px] sm:text-[10px] uppercase tracking-wider text-gray-300 font-medium">
+                      Get it on
+                    </span>
+                    <span className="block text-sm sm:text-base font-bold">
+                      Google Play
+                    </span>
+                  </div>
+                </a>
+
+                {/* Partner With Us Button */}
                 <a
                   href="https://partner.digisaloon.in/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full border border-[#991B1B] text-sm sm:text-base font-semibold text-[#991B1B] bg-[#991B1B]/5 hover:bg-[#991B1B] hover:text-white active:scale-[0.97] transition-all duration-200 no-underline"
+                  className="inline-flex items-center justify-center px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-[#991B1B] text-sm sm:text-base font-semibold text-[#991B1B] bg-[#991B1B]/5 hover:bg-[#991B1B] hover:text-white active:scale-[0.97] transition-all duration-200 no-underline"
                 >
                   Partner With Us
                 </a>
