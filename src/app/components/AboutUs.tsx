@@ -37,7 +37,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Mayank Kumar",
-    role: "Chief Technology Officer (CTO)",
+    role: "Co-Founder & CTO",
     bio: "Architecting high-performance booking engines, real-time salon automation tools, and seamless mobile-first user experiences.",
     image: "/mayank.png",
     linkedin: "https://www.linkedin.com/in/mayank-kumar-69a797244/",
@@ -46,7 +46,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Birendra Bedia",
-    role: "Chief Administrative Officer (CAO)",
+    role: "Co-Founder & CAO",
     bio: "Directing administrative strategy, legal compliance, and organizational development to strengthen business operations.",
     image: "/birendra.PNG",
     linkedin: "https://www.linkedin.com/in/birendra-bedia-1686b3365/",
@@ -55,7 +55,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Pankaj Kumar Mahto",
-    role: "Chief Marketing Officer (CMO)",
+    role: "Co-Founder & CMO",
     bio: "Driving brand awareness, customer acquisition, and growth campaigns across Ranchi.",
     image: "/pankaj.png",
     linkedin: "https://www.linkedin.com/in/pankaj-kr-mahto-a4142629b/",
@@ -64,7 +64,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Tarun Kumar",
-    role: "Chief Business Development Officer",
+    role: "Co-Founder & Chief Business Development Officer",
     bio: "Building strategic partnerships, expanding salon networks, and driving revenue growth.",
     image: "/tarun.png",
     linkedin: "https://www.linkedin.com/in/tarun-kumar-47b431348/",
@@ -73,7 +73,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Sahil Raj Kumar",
-    role: "Field Operational Head",
+    role: "Co-Founder & Field Operational Head",
     bio: "Managing on-ground execution, partner onboarding, and seamless field operations.",
     image: "/sahil.PNG",
     linkedin: "#",
