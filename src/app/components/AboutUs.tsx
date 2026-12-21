@@ -64,7 +64,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Tarun Kumar",
-    role: "Co-Founder & Chief Business Development Officer",
+    role: "Co-Founder & CBDO",
     bio: "Building strategic partnerships, expanding salon networks, and driving revenue growth.",
     image: "/tarun.png",
     linkedin: "https://www.linkedin.com/in/tarun-kumar-47b431348/",
@@ -73,7 +73,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Sahil Raj Kumar",
-    role: "Co-Founder & Field Operational Head",
+    role: "Co-Founder & Field Ops Head",
     bio: "Managing on-ground execution, partner onboarding, and seamless field operations.",
     image: "/sahil.PNG",
     linkedin: "#",
@@ -81,6 +81,7 @@ const teamMembers: TeamMember[] = [
     badge: "Execution",
   },
 ];
+
 
 export function AboutUs() {
   // Mouse Spotlight Effect Handler
