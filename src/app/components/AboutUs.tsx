@@ -8,7 +8,6 @@ import {
   Heart,
   Award,
   Linkedin,
-  Github,
   ArrowUpRight,
   Crown,
   CheckCircle2,
@@ -16,75 +15,74 @@ import {
 import { Helmet } from "react-helmet-async";
 
 interface TeamMember {
+  id: string;
   name: string;
   role: string;
   bio: string;
   image: string;
-  linkedin: string;
+  linkedin?: string;
   github?: string;
   badge?: string;
 }
 
 const teamMembers: TeamMember[] = [
   {
+    id: "rishabh-kumar-verma",
     name: "Rishabh Kumar Verma",
     role: "Founder & CEO",
     bio: "Spearheading DigiSaloon's overarching vision, strategic partnerships, and business expansion to modernize India's grooming ecosystem.",
     image: "/rishabh.png",
     linkedin: "https://www.linkedin.com/in/rishabh-kumar-101b96314/",
-    github: "",
     badge: "Visionary",
   },
   {
+    id: "mayank-kumar",
     name: "Mayank Kumar",
     role: "Co-Founder & CTO",
     bio: "Architecting high-performance booking engines, real-time salon automation tools, and seamless mobile-first user experiences.",
     image: "/mayank.png",
     linkedin: "https://www.linkedin.com/in/mayank-kumar-69a797244/",
-    github: "#",
+    github: "https://github.com/mayankl001",
     badge: "Tech Lead",
   },
   {
+    id: "birendra-bedia",
     name: "Birendra Bedia",
     role: "Co-Founder & CAO",
     bio: "Directing administrative strategy, legal compliance, and organizational development to strengthen business operations.",
     image: "/birendra.PNG",
     linkedin: "https://www.linkedin.com/in/birendra-bedia-1686b3365/",
-    github: "",
     badge: "Operations",
   },
   {
+    id: "pankaj-kumar-mahto",
     name: "Pankaj Kumar Mahto",
     role: "Co-Founder & CMO",
     bio: "Driving brand awareness, customer acquisition, and growth campaigns across Ranchi.",
     image: "/pankaj.png",
     linkedin: "https://www.linkedin.com/in/pankaj-kr-mahto-a4142629b/",
-    github: "",
     badge: "Growth",
   },
   {
+    id: "tarun-kumar",
     name: "Tarun Kumar",
     role: "Co-Founder & CBDO",
     bio: "Building strategic partnerships, expanding salon networks, and driving revenue growth.",
     image: "/tarun.png",
     linkedin: "https://www.linkedin.com/in/tarun-kumar-47b431348/",
-    github: "",
     badge: "Strategy",
   },
   {
+    id: "sahil-raj-kumar",
     name: "Sahil Raj Kumar",
-    role: "Co-Founder & Field Ops Head",
+    role: "Co-Founder & Field Operational Head",
     bio: "Managing on-ground execution, partner onboarding, and seamless field operations.",
     image: "/sahil.PNG",
-    linkedin: "#",
-    github: "",
     badge: "Execution",
   },
 ];
 
-
 export function AboutUs() {
-  // Mouse Spotlight Effect Handler
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
@@ -94,57 +92,65 @@ export function AboutUs() {
     card.style.setProperty("--mouse-y", `${y}px`);
   };
 
-  const structuredData = {
+  const aboutPageSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "DigiSaloon",
-    "url": "https://digisaloon.in",
-    "logo": "https://digisaloon.in/logo.webp",
-    "description": "Ranchi's upcoming premium smart salon platform providing zero-wait bookings and business automation tools.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Ranchi",
-      "addressRegion": "Jharkhand",
-      "addressCountry": "IN"
+    "@type": "AboutPage",
+    "@id": "https://digisaloon.in/about#webpage",
+    "url": "https://digisaloon.in/about",
+    "name": "About DigiSaloon",
+    "description":
+      "Learn about DigiSaloon's founding leadership, mission, and smart salon booking platform in Ranchi.",
+    "about": {
+      "@id": "https://digisaloon.in/#organization",
     },
-    "founder": {
-      "@type": "Person",
-      "name": "Rishabh Kumar Verma",
-      "jobTitle": "Founder & CEO"
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": teamMembers.map((member, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "item": {
+          "@type": "Person",
+          "@id": `https://digisaloon.in/#person-${member.id}`,
+          "name": member.name,
+          "jobTitle": member.role,
+          "worksFor": { "@id": "https://digisaloon.in/#organization" },
+        },
+      })),
     },
-    "employee": teamMembers.map(member => ({
-      "@type": "Person",
-      "name": member.name,
-      "jobTitle": member.role,
-      "sameAs": member.linkedin !== "#" ? member.linkedin : undefined
-    }))
   };
 
   return (
     <>
       <Helmet>
         <title>About Us | DigiSaloon - Transforming Salon Booking in Ranchi</title>
-        <meta 
-          name="description" 
-          content="Learn about DigiSaloon's journey to digitize the salon and wellness ecosystem in Ranchi. Discover our mission to provide a transparent, zero-wait time booking experience for users and premium business tools for salon owners." 
+        <meta
+          name="description"
+          content="Learn about DigiSaloon's journey to digitize the salon and wellness ecosystem in Ranchi. Discover our mission to provide a transparent, zero-wait time booking experience for users and premium business tools for salon owners."
         />
-        <meta name="keywords" content="DigiSaloon, salon booking app Ranchi, smart salon software, salon management Ranchi, Rishabh Kumar Verma, Mayank Kumar DigiSaloon" />
+        <meta
+          name="keywords"
+          content="DigiSaloon, salon booking app Ranchi, smart salon software, salon management Ranchi, Rishabh Kumar Verma, Mayank Kumar DigiSaloon, Birendra Bedia, Pankaj Kumar Mahto, Tarun Kumar, Sahil Raj Kumar"
+        />
         <link rel="canonical" href="https://digisaloon.in/about" />
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content="About Us | DigiSaloon - Revolutionizing Ranchi's Salon Industry" />
-        <meta property="og:description" content="Bridging the gap between luxury grooming and effortless technology. Read about our mission, vision, and core values built for Ranchi." />
+        <meta
+          property="og:description"
+          content="Bridging the gap between luxury grooming and effortless technology. Read about our mission, vision, and core values built for Ranchi."
+        />
         <meta property="og:image" content="https://digisaloon.in/og-image.webp" />
         <meta property="og:url" content="https://digisaloon.in/about" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="About DigiSaloon | Empowering Ranchi's Grooming Industry" />
-        <meta name="twitter:description" content="Eliminating queues and waiting lines. Learn how DigiSaloon is bringing standard structure and smart automation to your favorite local salons." />
+        <meta
+          name="twitter:description"
+          content="Eliminating queues and waiting lines. Learn how DigiSaloon is bringing standard structure and smart automation to your favorite local salons."
+        />
         <meta name="twitter:image" content="https://digisaloon.in/og-image.webp" />
 
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(aboutPageSchema)}</script>
       </Helmet>
 
       <style>{`
@@ -184,7 +190,6 @@ export function AboutUs() {
       `}</style>
 
       <div className="min-h-screen text-[#111827] bg-[#FAFAFA] font-sans overflow-hidden">
-        
         {/* Hero Section */}
         <section className="relative py-28 lg:py-36 text-center overflow-hidden bg-gradient-to-b from-[#991B1B]/[0.08] via-[#FAFAFA] to-[#FAFAFA]">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#991B1B]/12 blur-[140px] rounded-full pointer-events-none" />
@@ -213,7 +218,7 @@ export function AboutUs() {
         {/* Our Mission & Vision */}
         <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
-            <div 
+            <div
               onMouseMove={handleMouseMove}
               className="spotlight-card p-8 md:p-12 rounded-[2.5rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#991B1B]/25 hover:shadow-[0_20px_50px_-15px_rgba(153,27,27,0.12)] group animate-fade-in-up"
             >
@@ -226,7 +231,7 @@ export function AboutUs() {
               </p>
             </div>
 
-            <div 
+            <div
               onMouseMove={handleMouseMove}
               className="spotlight-card p-8 md:p-12 rounded-[2.5rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#991B1B]/25 hover:shadow-[0_20px_50px_-15px_rgba(153,27,27,0.12)] group animate-fade-in-up"
             >
@@ -259,9 +264,9 @@ export function AboutUs() {
                 { icon: Sparkles, title: "Luxury Experience", desc: "Handpicked premium partners to ensure you get the high-end grooming you deserve." },
                 { icon: Users, title: "Community First", desc: "Built with love for the people and local businesses of Ranchi." },
                 { icon: Heart, title: "Effortless Ease", desc: "Book in under 30 seconds with instant confirmations and zero cancellation drama." },
-              ].map((value, idx) => (
+              ].map((value) => (
                 <div
-                  key={idx}
+                  key={value.title}
                   onMouseMove={handleMouseMove}
                   className="spotlight-card p-8 rounded-3xl border border-gray-100/80 text-center bg-[#FAFAFA] transition-all duration-300 hover:-translate-y-1.5 hover:bg-white hover:border-[#991B1B]/20 hover:shadow-xl group animate-fade-in-up"
                 >
@@ -276,11 +281,10 @@ export function AboutUs() {
           </div>
         </section>
 
-        {/* ✨ ELITE LUXURY LEADERSHIP / TEAM SECTION WITH SPOTLIGHT GLOW ✨ */}
+        {/* Founding Leadership Section */}
         <section className="relative py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#991B1B]/[0.03] blur-[120px] rounded-full pointer-events-none" />
 
-          {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-20 relative z-10">
             <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-4 bg-white/80 backdrop-blur-md shadow-xs border border-[#991B1B]/15">
               <Crown className="w-3.5 h-3.5 text-[#991B1B]" />
@@ -296,15 +300,13 @@ export function AboutUs() {
             </p>
           </div>
 
-          {/* 3 Columns Equal Grid with Interactive Spotlight Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
-            {teamMembers.map((member, index) => (
+            {teamMembers.map((member) => (
               <div
-                key={index}
+                key={member.id}
                 onMouseMove={handleMouseMove}
                 className="spotlight-card relative bg-white/90 backdrop-blur-xl rounded-[2.5rem] border border-gray-100 shadow-[0_15px_35px_rgba(0,0,0,0.03)] p-8 text-center flex flex-col items-center justify-between transition-all duration-500 hover:-translate-y-2 hover:border-[#991B1B]/30 hover:shadow-[0_25px_60px_-15px_rgba(153,27,27,0.18)] group animate-fade-in-up"
               >
-                {/* Top Corner Badge */}
                 {member.badge && (
                   <span className="absolute top-6 right-6 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-[#991B1B]/5 text-[#991B1B] border border-[#991B1B]/15 shadow-2xs z-20">
                     <CheckCircle2 className="w-3 h-3 text-[#991B1B]" />
@@ -313,7 +315,6 @@ export function AboutUs() {
                 )}
 
                 <div className="flex flex-col items-center w-full pt-3 relative z-10">
-                  {/* Luxury Triple-Layer Ring Avatar Frame */}
                   <div className="relative mb-6 w-32 h-32 rounded-full p-1.5 bg-gradient-to-tr from-[#991B1B] via-[#EF4444] to-[#991B1B]/30 shadow-lg group-hover:scale-105 transition-transform duration-500">
                     <div className="w-full h-full rounded-full overflow-hidden bg-white p-0.5 shadow-inner">
                       <img
@@ -330,25 +331,21 @@ export function AboutUs() {
                     </div>
                   </div>
 
-                  {/* Name */}
                   <h3 className="text-xl font-extrabold text-[#111827] group-hover:text-[#991B1B] transition-colors">
                     {member.name}
                   </h3>
-                  
-                  {/* Role Badge */}
+
                   <span className="inline-block mt-2 px-4 py-1.5 rounded-full text-xs font-bold bg-[#991B1B]/5 text-[#991B1B] border border-[#991B1B]/15 shadow-2xs">
                     {member.role}
                   </span>
 
-                  {/* Bio */}
                   <p className="text-[#4B5563] text-xs md:text-sm mt-4 leading-relaxed">
                     {member.bio}
                   </p>
                 </div>
 
-                {/* Connect Action Button */}
                 <div className="mt-8 pt-5 border-t border-gray-100/80 w-full flex justify-center relative z-10">
-                  {member.linkedin && member.linkedin !== "#" ? (
+                  {member.linkedin ? (
                     <a
                       href={member.linkedin}
                       target="_blank"
@@ -371,7 +368,6 @@ export function AboutUs() {
             ))}
           </div>
         </section>
-        {/* ✨ LEADERSHIP SECTION END ✨ */}
 
         {/* Premium Stats Banner */}
         <section className="py-24 text-center max-w-5xl mx-auto px-4">
@@ -402,7 +398,6 @@ export function AboutUs() {
             </div>
           </div>
         </section>
-
       </div>
     </>
   );

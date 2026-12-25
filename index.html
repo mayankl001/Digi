@@ -12,6 +12,7 @@
     
     <!-- Google Crawling -->
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://digisaloon.in/" />
 
     <!-- 🚀 CRITICAL LCP PERFORMANCE PRELOAD & PRECONNECTS -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -33,93 +34,108 @@
     <meta name="twitter:description" content="Skip the salon queues. Book trusted salon and spa treatments instantly across Ranchi." />
     <meta name="twitter:image" content="https://digisaloon.in/og-image.webp" />
 
-    <!-- 🏢 GLOBAL ORGANIZATION & LEADERSHIP SCHEMA (Instant Google Indexing) -->
+    <!-- 🏢 GLOBAL ORGANIZATION & LEADERSHIP SCHEMA (@graph with unified @id) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "DigiSaloon",
-        "url": "https://digisaloon.in",
-        "logo": "https://digisaloon.in/logo.webp",
-        "description": "Ranchi's smart salon management software and zero-wait appointment booking platform.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Ranchi",
-          "addressRegion": "Jharkhand",
-          "addressCountry": "IN"
-        },
-        "founder": [
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://digisaloon.in/#organization",
+            "name": "DigiSaloon",
+            "alternateName": "DIGISALOON",
+            "url": "https://digisaloon.in",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://digisaloon.in/#logo",
+              "url": "https://digisaloon.in/logo.webp",
+              "caption": "DigiSaloon Logo"
+            },
+            "description": "Ranchi's smart salon management software and zero-wait appointment booking platform.",
+            "foundingDate": "2026",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ranchi",
+              "addressRegion": "Jharkhand",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/company/digisaloon"
+            ],
+            "founder": [
+              { "@id": "https://digisaloon.in/#person-rishabh-kumar-verma" },
+              { "@id": "https://digisaloon.in/#person-mayank-kumar" },
+              { "@id": "https://digisaloon.in/#person-birendra-bedia" },
+              { "@id": "https://digisaloon.in/#person-pankaj-kumar-mahto" },
+              { "@id": "https://digisaloon.in/#person-tarun-kumar" },
+              { "@id": "https://digisaloon.in/#person-sahil-raj-kumar" }
+            ],
+            "member": [
+              { "@id": "https://digisaloon.in/#person-rishabh-kumar-verma" },
+              { "@id": "https://digisaloon.in/#person-mayank-kumar" },
+              { "@id": "https://digisaloon.in/#person-birendra-bedia" },
+              { "@id": "https://digisaloon.in/#person-pankaj-kumar-mahto" },
+              { "@id": "https://digisaloon.in/#person-tarun-kumar" },
+              { "@id": "https://digisaloon.in/#person-sahil-raj-kumar" }
+            ]
+          },
           {
             "@type": "Person",
+            "@id": "https://digisaloon.in/#person-rishabh-kumar-verma",
             "name": "Rishabh Kumar Verma",
             "jobTitle": "Founder & CEO",
-            "sameAs": "https://www.linkedin.com/in/rishabh-kumar-101b96314/"
+            "worksFor": { "@id": "https://digisaloon.in/#organization" },
+            "sameAs": [
+              "https://www.linkedin.com/in/rishabh-kumar-101b96314/"
+            ]
           },
           {
             "@type": "Person",
+            "@id": "https://digisaloon.in/#person-mayank-kumar",
             "name": "Mayank Kumar",
             "jobTitle": "Co-Founder & CTO",
-            "sameAs": "https://www.linkedin.com/in/mayank-kumar-69a797244/"
+            "worksFor": { "@id": "https://digisaloon.in/#organization" },
+            "sameAs": [
+              "https://www.linkedin.com/in/mayank-kumar-69a797244/",
+              "https://github.com/mayankl001"
+            ]
           },
           {
             "@type": "Person",
+            "@id": "https://digisaloon.in/#person-birendra-bedia",
             "name": "Birendra Bedia",
             "jobTitle": "Co-Founder & CAO",
-            "sameAs": "https://www.linkedin.com/in/birendra-bedia-1686b3365/"
+            "worksFor": { "@id": "https://digisaloon.in/#organization" },
+            "sameAs": [
+              "https://www.linkedin.com/in/birendra-bedia-1686b3365/"
+            ]
           },
           {
             "@type": "Person",
+            "@id": "https://digisaloon.in/#person-pankaj-kumar-mahto",
             "name": "Pankaj Kumar Mahto",
             "jobTitle": "Co-Founder & CMO",
-            "sameAs": "https://www.linkedin.com/in/pankaj-kr-mahto-a4142629b/"
+            "worksFor": { "@id": "https://digisaloon.in/#organization" },
+            "sameAs": [
+              "https://www.linkedin.com/in/pankaj-kr-mahto-a4142629b/"
+            ]
           },
           {
             "@type": "Person",
+            "@id": "https://digisaloon.in/#person-tarun-kumar",
             "name": "Tarun Kumar",
             "jobTitle": "Co-Founder & CBDO",
-            "sameAs": "https://www.linkedin.com/in/tarun-kumar-47b431348/"
+            "worksFor": { "@id": "https://digisaloon.in/#organization" },
+            "sameAs": [
+              "https://www.linkedin.com/in/tarun-kumar-47b431348/"
+            ]
           },
           {
             "@type": "Person",
+            "@id": "https://digisaloon.in/#person-sahil-raj-kumar",
             "name": "Sahil Raj Kumar",
-            "jobTitle": "Co-Founder & Field Operational Head"
-          }
-        ],
-        "employee": [
-          {
-            "@type": "Person",
-            "name": "Rishabh Kumar Verma",
-            "jobTitle": "Founder & CEO",
-            "sameAs": "https://www.linkedin.com/in/rishabh-kumar-101b96314/"
-          },
-          {
-            "@type": "Person",
-            "name": "Mayank Kumar",
-            "jobTitle": "Co-Founder & CTO",
-            "sameAs": "https://www.linkedin.com/in/mayank-kumar-69a797244/"
-          },
-          {
-            "@type": "Person",
-            "name": "Birendra Bedia",
-            "jobTitle": "Co-Founder & CAO",
-            "sameAs": "https://www.linkedin.com/in/birendra-bedia-1686b3365/"
-          },
-          {
-            "@type": "Person",
-            "name": "Pankaj Kumar Mahto",
-            "jobTitle": "Co-Founder & CMO",
-            "sameAs": "https://www.linkedin.com/in/pankaj-kr-mahto-a4142629b/"
-          },
-          {
-            "@type": "Person",
-            "name": "Tarun Kumar",
-            "jobTitle": "Co-Founder & CBDO",
-            "sameAs": "https://www.linkedin.com/in/tarun-kumar-47b431348/"
-          },
-          {
-            "@type": "Person",
-            "name": "Sahil Raj Kumar",
-            "jobTitle": "Co-Founder & Field Operational Head"
+            "jobTitle": "Co-Founder & Field Operational Head",
+            "worksFor": { "@id": "https://digisaloon.in/#organization" }
           }
         ]
       }
